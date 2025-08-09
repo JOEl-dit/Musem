@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inteko y'umuco - Rwandan Culture Museum</title>
+<style>
+  /* Background & layout */
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Rwanda_Culture_Museum_06-2015_img3.jpg/1280px-Rwanda_Culture_Museum_06-2015_img3.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+  }
+  .overlay {
+    background-color: rgba(0,0,0,0.8);
+    min-height: 100vh;
+    padding: 20px;
+  }
+  /* Scrolling text */
+  .scrolling-text {
+    white-space: nowrap;
+    overflow: hidden;
+    background: #222;
+    color: #ffd700;
+    font-size: 2.5rem;
+    font-weight: bold;
+    padding: 10px 0;
+    margin-bottom: 20px;
+  }
+  .scrolling-text span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-right 15s linear infinite;
+  }
+  @keyframes scroll-right {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  /* Headings */
+  h1, h2 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  p {
+    max-width: 700px;
+    margin: 0 auto 20px auto;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  /* Pricing buttons */
+  .pricing {
+    text-align: center;
+    margin: 30px 0;
+  }
+  .pricing button {
+    background-color: #4caf50;
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    margin: 0 10px 10px 10px;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .pricing button.selected,
+  .pricing button:hover {
+    background-color: #45a049;
+  }
+  /* Booking form */
+  .booking {
+    max-width: 400px;
+    margin: 0 auto 50px auto;
+    background-color: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+  }
+  .booking label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  .booking input[type="text"],
+  .booking input[type="email"],
+  .booking select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+  }
+  .booking button[type="submit"] {
+    width: 100%;
+    background-color: #ffd700;
+    border: none;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: black;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .booking button[type="submit"]:hover {
+    background-color: #e6c200;
+  }
+  /* Gallery */
+  .gallery {
+    max-width: 900px;
+    margin: 0 auto 50px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 15px;
+  }
+  .gallery img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 8px #000;
+  }
+  /* Admin bookings */
+  #adminBookings {
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+    background-color: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+  #adminBookings h2 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+  #adminBookings table {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+  }
+  #adminBookings th, #adminBookings td {
+    padding: 8px;
+    border: 1px solid #ffd700;
+    text-align: center;
+  }
+  #adminBookings th {
+    background-color: #4caf50;
+  }
+  /* Responsive */
+  @media(max-width:480px) {
+    .pricing button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      margin: 8px 5px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="scrolling-text">
+      <span>inteko y'umuco</span>
+    </div>
+
+    <h1>Welcome to Inteko y'umuco</h1>
+    <h2>Discover the Culture of Rwanda</h2>
+    <p>We tell you about Rwanda’s rich culture and history. Explore our collections and buy books on Rwandan history.</p>
+    <p>You can visit any time with our host Mbabazi Christine.</p>
+
+    <div class="pricing">
+      <p><strong>Visit Costs:</strong></p>
+      <button id="btnChildren" onclick="selectPrice('Children')">Children - 2,000 RWF</button>
+      <button id="btnAdults" onclick="selectPrice('Adults')">Adults - 5,000 RWF</button>
+    </div>
+
+    <div class="booking">
+      <h2>Book Your Visit</h2>
+      <form id="bookingForm" onsubmit="return handleBooking(event)">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email" required />
+
+        <label for="visitType">Select Visit Type</label>
+        <select id="visitType" name="visitType" required>
+          <option value="" disabled selected>Select option</option>
+          <option value="Children">
